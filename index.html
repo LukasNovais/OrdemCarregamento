@@ -20,7 +20,6 @@
         
         .product-input-grid { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 10px; }
         .btn-add { background: #38a169; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .btn-add:hover { background: #2f855a; }
         
         .btn-gerar { width: 100%; background: #1a365d; color: white; border: none; padding: 18px; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 20px; text-transform: uppercase; }
 
@@ -30,35 +29,38 @@
         .document-table { width: 100%; border-collapse: collapse; border: 3px solid #000; table-layout: fixed; } 
         .document-table td { border: 2px solid #000; vertical-align: middle; }
         
-        .header-cell { text-align: center; padding: 15px 20px; border-bottom: 3px solid #000 !important; position: relative; }
+        .header-cell { text-align: center; padding: 15px 20px; border-bottom: 3px solid #000 !important; }
         .doc-title { font-size: 10px; text-transform: uppercase; font-weight: bold; color: #666; letter-spacing: 1px; margin-bottom: 5px; display: block; }
         .header-cell h1 { font-size: 28px; margin-bottom: 2px; font-weight: 900; color: #000; }
         .header-info { font-size: 11px; color: #333; font-weight: 600; line-height: 1.4; }
         .whatsapp-icon { color: #25d366; margin-right: 4px; font-size: 12px; }
         
-        .lbl-row { padding: 10px 15px; border-bottom: 2px solid #000; display: flex; align-items: baseline; gap: 10px; }
-        .lbl { font-size: 11px; font-weight: bold; color: #444; text-transform: uppercase; }
+        .lbl-row { padding: 12px 15px; border-bottom: 2px solid #000; display: flex; align-items: baseline; gap: 10px; }
+        .lbl { font-size: 11px; font-weight: bold; color: #444; text-transform: uppercase; min-width: 100px; }
         .val { font-size: 18px; font-weight: bold; color: #000; text-transform: uppercase; }
 
-        /* COLUNA PRODUTOS CENTRALIZADA */
         .col-produtos { width: 40%; height: 100%; vertical-align: middle !important; background: #fff; text-align: center; }
-        .prod-item { border-bottom: 2px solid #000; padding: 15px 5px; }
+        .prod-item { border-bottom: 2px solid #000; padding: 20px 5px; }
         .prod-item:last-child { border-bottom: none; }
-        .prod-title { font-size: 13px; font-weight: 900; background: #eee; padding: 4px; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 5px; }
-        .prod-val { font-size: 26px; font-weight: 900; color: #d00; }
+        .prod-title { font-size: 13px; font-weight: 900; background: #eee; padding: 4px; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 8px; }
+        .prod-val { font-size: 32px; font-weight: 900; color: #d00; }
 
         .btn-reset { background: #e53e3e; color: white; border: none; padding: 5px 10px; font-size: 10px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
     </style>
 </head>
-<body onload="definirData()">
+<body onload="iniciarApp()">
 
 <div class="app-container">
     <div class="form-section">
         <h2>Dados da Carga</h2>
+        <div class="form-group"><label>Data</label><input type="text" id="in-data" readonly></div>
         <div class="form-group"><label>Distribuidora</label><input type="text" id="in-distribuidora" oninput="atualizarDados()"></div>
         <div class="form-group"><label>Cliente</label><input type="text" id="in-cliente" oninput="atualizarDados()"></div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <div class="form-group"><label>Motorista</label><input type="text" id="in-motorista" oninput="atualizarDados()"></div>
+        <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+                <label>Motorista</label>
+                <input type="text" id="in-motorista" list="lista-motoristas" oninput="verificarMotorista(this.value); atualizarDados()">
+            </div>
             <div class="form-group"><label>CPF</label><input type="text" id="in-cpf" oninput="atualizarDados()"></div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
@@ -66,7 +68,7 @@
             <div class="form-group"><label>Lacre</label><input type="text" id="in-lacre" oninput="atualizarDados()"></div>
         </div>
         
-        <h2 style="margin-top: 10px;">Adicionar Combustível</h2>
+        <h2 style="margin-top: 10px;">Produtos</h2>
         <div class="product-input-grid">
             <div style="flex:1">
                 <select id="sel-tipo" style="width:100%; padding:10px; margin-bottom:5px; border-radius:6px; border:1px solid #cbd5e0;">
@@ -103,7 +105,7 @@
                 <tr>
                     <td colspan="2" style="width: 60%; vertical-align: top; padding: 0;">
                         <div class="lbl-row"><span class="lbl">DATA:</span><span class="val" id="out-data"></span></div>
-                        <div class="lbl-row"><span class="lbl">DISTRIBUIDORA:</span><span class="val" id="out-distribuidora"></span></div>
+                        <div class="lbl-row"><span class="lbl">DISTRIB:</span><span class="val" id="out-distribuidora"></span></div>
                         <div class="lbl-row"><span class="lbl">CLIENTE:</span><span class="val" id="out-cliente"></span></div>
                         <div style="display: flex; border-bottom: 2px solid #000;">
                             <div style="flex: 1; padding: 10px 15px; border-right: 2px solid #000;"><span class="lbl">MOTORISTA:</span><br><span class="val" id="out-motorista"></span></div>
@@ -115,19 +117,44 @@
                         </div>
                     </td>
                     <td class="col-produtos" id="out-lista-produtos">
-                    </td>
+                        </td>
                 </tr>
             </table>
         </div>
     </div>
 </div>
 
+<datalist id="lista-motoristas"></datalist>
+
 <script>
     let listaProdutos = [];
+    let bancoDeDadosLocal = {};
+
+    function iniciarApp() {
+        definirData();
+        // Tenta buscar dados do Google Sheets se estiver no ambiente GAS
+        if (typeof google !== 'undefined') {
+            google.script.run.withSuccessHandler(function(dados) {
+                bancoDeDadosLocal = dados;
+                const dnM = document.getElementById('lista-motoristas');
+                Object.keys(dados).forEach(nome => dnM.innerHTML += `<option value="${nome}">`);
+            }).getDadosCompletos();
+        }
+    }
 
     function definirData() {
         const hoje = new Date();
-        document.getElementById('out-data').innerText = hoje.toLocaleDateString('pt-BR');
+        const formatada = hoje.toLocaleDateString('pt-BR');
+        document.getElementById('in-data').value = formatada;
+        document.getElementById('out-data').innerText = formatada;
+    }
+
+    function verificarMotorista(valor) {
+        const nome = valor.toUpperCase();
+        if (bancoDeDadosLocal[nome]) {
+            document.getElementById('in-cpf').value = bancoDeDadosLocal[nome].cpf;
+            document.getElementById('in-placa').value = bancoDeDadosLocal[nome].placa;
+        }
     }
 
     function atualizarDados() {
@@ -166,10 +193,7 @@
         listaProdutos.forEach(p => {
             const div = document.createElement('div');
             div.className = 'prod-item';
-            div.innerHTML = `
-                <div class="prod-title">${p.nome}</div>
-                <div class="prod-val">${p.volume}</div>
-            `;
+            div.innerHTML = `<div class="prod-title">${p.nome}</div><div class="prod-val">${p.volume}</div>`;
             container.appendChild(div);
         });
     }
@@ -180,11 +204,20 @@
     }
 
     function exportarImagem() {
+        const motorista = document.getElementById('in-motorista').value;
+        const cpf = document.getElementById('in-cpf').value;
+        const placa = document.getElementById('in-placa').value;
+
+        // Salva na planilha se estiver no GAS
+        if (typeof google !== 'undefined' && motorista) {
+            google.script.run.salvarOuAtualizar(motorista, cpf, placa);
+        }
+
         const elemento = document.getElementById('area-impressao');
         html2canvas(elemento, { scale: 3, backgroundColor: '#ffffff', useCORS: true }).then(canvas => {
             let imgData = canvas.toDataURL("image/jpeg", 0.9);
             let link = document.createElement('a');
-            link.download = 'Ordem_' + (document.getElementById('in-placa').value || 'DOC') + '.jpg';
+            link.download = 'Ordem_' + (placa || 'DOC') + '.jpg';
             link.href = imgData;
             link.click();
         });
